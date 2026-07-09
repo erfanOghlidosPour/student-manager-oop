@@ -1,0 +1,6 @@
+#In the name of God 
+#files that use for saving students information are not save in the git (just code save)
+
+*.dat
+*.json
+*.txt
