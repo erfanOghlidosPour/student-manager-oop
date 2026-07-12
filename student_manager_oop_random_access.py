@@ -1,7 +1,8 @@
 #In the name of God
-
+ 
 import struct
 import os
+FILE="student_oop_random_access.dat"
 class Student:
     FORMAT="50s50s20sHf" 
     SIZE=struct.calcsize(FORMAT)
@@ -60,8 +61,6 @@ class StudentFile:
                 return True
         return False        
 
-FILE="students.dat"
-student_file=StudentFile(FILE)
 
 def add_student(user_name,password,name , age , score):
     if (student_file.exist_user_name(user_name)):
@@ -71,7 +70,7 @@ def add_student(user_name,password,name , age , score):
 def show_student(student):
     print ("name = "+ student.name +", age = "+ str(student.age) + ", score = " +str(student.score)
            +", user_name = "+student.user_name+", password = "+student.password)
-def show_students():
+def show_all_students():
     for i in range (0,student_file.get_size()//Student.SIZE):
         print(str(i+1)+" : ")
         show_student(student_file.show_record(i))
@@ -103,47 +102,6 @@ def remove_student(index):
     if (index<0 or index >= student_file.get_size()//Student.SIZE):
         return 0
     student_file.delet_record(index)
-def main_list():
-    print ("1. Add student.")
-    print ("2. Remove student.")
-    print ("3. Show student.")
-    print ("4. Show all students.")
-    print ("5. Login")
-    print ("6. Exit.")
-def main_app():
-    
-    while (True):
-        main_list()
-        request=input("Enter a number :")
-        if request=="1":
-            add_student(input("Enter the user name:"),
-                            input("Enter the password:"),
-                            input("Enter the student name : "),
-                              int(input("Enter the student age : ")),
-                            float(input ("Enter the student score : ")))
-        elif request=="2":
-            if (student_file.get_size()//Student.SIZE==0):
-                print("First you should add some students.")
-            remove_student(get_index())
-        elif request=="3":
-            if (student_file.get_size()//Student.SIZE==0):
-                print("First you should add some students.")
-
-            show_student(students[get_index()])
-        elif request=="4":
-            if (student_file.get_size()//Student.SIZE==0):
-                print("First you should add some students.")
-
-            show_students()
-        elif request=="5":
-            if (student_file.get_size()//Student.SIZE==0):
-                print("First you should add some students.")
-            login_web()
-
-        elif request=="6":
-            break
-        else :
-            print ("You should enter a number that it exist in list.")
 
 def login_web():
     login(input ("Enter the user name:")
@@ -160,4 +118,4 @@ def profile(student):
         request=input("Enter a number:")
         if (request=="1"):
             break
-main_app()
+student_file=StudentFile(FILE)
